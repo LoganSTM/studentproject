@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>TPEK — Панель управления</title>
+  <link rel="stylesheet" href="/fonts/fonts.css">
+  <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-in">
+      <div class="brand-group">
+        <a class="brand" href="/">TPEK</a>
+        <span class="badge">Админ-панель</span>
+      </div>
+      <div class="topbar-actions" id="topbarActions">
+        <span class="user-pill" id="userLabel"></span>
+        <button class="btn btn--ghost" id="logoutBtn" type="button">Выйти</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap main">
+    <section id="dashView" class="dash">
+      <div class="grid-stats">
+        <div class="stat-card">
+          <span class="stat-label">Обновлено</span>
+          <strong class="stat-val" id="statUpdated">—</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Курсов</span>
+          <strong class="stat-val" id="statCourses">—</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Групп</span>
+          <strong class="stat-val" id="statGroups">—</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Пар в расписании</span>
+          <strong class="stat-val" id="statLessons">—</strong>
+        </div>
+      </div>
+
+      <section class="card" id="uploadCard" hidden>
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">Загрузка расписания (.xlsx)</h2>
+          </div>
+        </div>
+
+        <form id="uploadForm" class="upload-box" hidden>
+          <input id="excelFile" type="file" accept=".xlsx" class="file-input" required>
+          <label for="excelFile" class="dropzone" id="dropzone">
+            <span class="dropzone-title" id="fileLabel">Выберите или перетащите файл .xlsx</span>
+            <span class="dropzone-hint">Формат .xlsx, до 5 МБ</span>
+          </label>
+          <div class="upload-actions">
+            <button class="btn btn--primary" id="uploadBtn" type="submit">Загрузить файл</button>
+          </div>
+        </form>
+
+        <p class="alert" id="uploadStatus" hidden></p>
+
+        <h3 class="subhead">Загруженные файлы</h3>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Файл</th>
+                <th>Размер</th>
+                <th>Статус</th>
+                <th>Дата</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="uploadsBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card" id="keysCard" hidden>
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">Ключи доступа</h2>
+          </div>
+        </div>
+
+        <form id="issueKeyForm">
+          <div class="key-issue-row">
+            <input class="input" id="keyLabelInput" type="text" maxlength="60" placeholder="Название ключа">
+            <button class="btn btn--primary" id="issueKeyBtn" type="submit">Выпустить ключ</button>
+          </div>
+          <div class="perm-grid" id="issuePermGrid"></div>
+        </form>
+
+        <div class="key-reveal" id="newKeyBox" hidden>
+          <span class="key-reveal-label">Сохраните ключ сейчас — повторно он не отобразится:</span>
+          <div class="key-reveal-row">
+            <code class="key-reveal-code" id="newKeyValue"></code>
+            <button class="btn btn--ghost btn--sm" id="copyKeyBtn" type="button">Копировать</button>
+          </div>
+        </div>
+
+        <div class="perm-editor" id="permEditor" hidden>
+          <div class="perm-editor-head">
+            <strong id="permEditorTitle">Права ключа</strong>
+            <button class="btn btn--ghost btn--sm" id="permEditorClose" type="button">Закрыть</button>
+          </div>
+          <div class="perm-grid" id="editPermGrid"></div>
+          <div class="perm-editor-actions">
+            <button class="btn btn--primary btn--sm" id="permEditorSave" type="button">Сохранить права</button>
+          </div>
+        </div>
+
+        <p class="alert alert--error" id="keyError" hidden></p>
+
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Название</th>
+                <th>Ключ</th>
+                <th>Права</th>
+                <th>Выпущен</th>
+                <th>Последний вход</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="keysBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card" id="backupsCard" hidden>
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">Резервные копии расписания</h2>
+            <p class="card-desc">Снимки <code>schedule.data.js</code> с возможностью отката, подписи и удаления.</p>
+          </div>
+        </div>
+
+        <form id="createBackupForm" class="key-issue-row" hidden>
+          <input class="input" id="backupLabelInput" type="text" maxlength="80" placeholder="Название снимка (необязательно)">
+          <button class="btn btn--ghost" id="createBackupBtn" type="submit">Создать снимок</button>
+        </form>
+
+        <p class="alert" id="backupStatus" hidden></p>
+
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Название</th>
+                <th>Файл</th>
+                <th>Размер</th>
+                <th>Создан</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="backupsBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card" id="bansCard" hidden>
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">Блокировки IP</h2>
+            <p class="card-desc">Автобан за 5 неверных ключей и ручная блокировка IP на сайте и в админке.</p>
+          </div>
+        </div>
+
+        <form id="banIpForm" class="ban-form">
+          <input class="input mono" id="banIpInput" type="text" required placeholder="IP-адрес (например 1.2.3.4)">
+          <select class="input" id="banScopeSelect">
+            <option value="both">Везде (сайт + админка)</option>
+            <option value="site">Только сайт</option>
+            <option value="admin">Только админка</option>
+          </select>
+          <select class="input" id="banDurationSelect">
+            <option value="24">24 часа</option>
+            <option value="1">1 час</option>
+            <option value="168">7 дней</option>
+            <option value="0">Навсегда</option>
+          </select>
+          <input class="input" id="banReasonInput" type="text" maxlength="120" placeholder="Причина">
+          <button class="btn btn--primary" id="banIpBtn" type="submit">Забанить</button>
+        </form>
+
+        <p class="alert" id="banStatus" hidden></p>
+
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>IP</th>
+                <th>Область</th>
+                <th>Причина</th>
+                <th>До</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="bansBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card" id="auditCard" hidden>
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">Журнал безопасности</h2>
+            <p class="card-desc">Последние события входа, загрузок, блокировок и откатов.</p>
+          </div>
+          <button class="btn btn--ghost btn--sm" id="clearAuditBtn" type="button" hidden>Очистить журнал</button>
+        </div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Время</th>
+                <th>Событие</th>
+                <th>Пользователь</th>
+                <th>IP</th>
+              </tr>
+            </thead>
+            <tbody id="auditBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="/admin/admin.js"></script>
+</body>
+</html>

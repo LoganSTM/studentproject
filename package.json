@@ -1,0 +1,18 @@
+{
+  "name": "tpek-schedule-portal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TPEK college schedule portal with hardened admin panel and Excel import/export",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "init-admin": "node server/cli-init-admin.js",
+    "test": "node --test server/tests/security-and-excel.test.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.1.0",
+    "multer": "^2.0.0"
+  }
+}

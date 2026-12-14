@@ -1,0 +1,22 @@
+[Unit]
+Description=TPEK Schedule Portal & Hardened Admin Panel
+After=network.target
+
+[Service]
+Type=simple
+User=tpek
+Group=tpek
+WorkingDirectory=/var/www/fantpek
+ExecStart=/usr/bin/node /var/www/fantpek/server/index.js
+Restart=on-failure
+RestartSec=5
+Environment=NODE_ENV=production
+
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/www/fantpek/backups /var/www/fantpek/logs /var/www/fantpek/uploads /var/www/fantpek/data /var/www/fantpek/schedule.data.js
+
+[Install]
+WantedBy=multi-user.target

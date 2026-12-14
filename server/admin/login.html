@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>TPEK — Вход</title>
+  <link rel="stylesheet" href="/fonts/fonts.css">
+  <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-in">
+      <div class="brand-group">
+        <a class="brand" href="/">TPEK</a>
+        <span class="badge">Админ-панель</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap main">
+    <section class="card login-card">
+      <h1 class="title">Вход в панель</h1>
+      <p class="subtitle">Вход выполняется только по сгенерированному ключу доступа.</p>
+
+      <form id="loginForm" class="form" autocomplete="off">
+        <label class="field">
+          <span class="field-label">Ключ доступа</span>
+          <input class="input mono" id="loginKey" name="key" type="password" required autocomplete="off" placeholder="XXXXX-XXXXX-XXXXX-XXXXX">
+        </label>
+
+        <p class="alert alert--error" id="loginError" hidden></p>
+
+        <button class="btn btn--primary" id="loginSubmit" type="submit">Войти</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="/admin/login.js"></script>
+</body>
+</html>

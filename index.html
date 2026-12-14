@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TPEK — расписание занятий колледжа</title>
+<meta name="description" content="Расписание занятий колледжа TPEK: неделя по группам, живое московское время, телефоны учебной части.">
+<meta name="theme-color" content="#f6f3ec">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23b0451f'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='18' fill='%23fffdf8' text-anchor='middle'%3E%D0%A2%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+
+<a class="skip-link" href="#schedule">Перейти к расписанию</a>
+
+<header class="header">
+  <div class="wrap header-in">
+    <a class="brand" href="#top" aria-label="TPEK — наверх">
+      <span class="brand-mark">TPEK</span>
+    </a>
+
+    <button class="burger" id="burger" aria-label="Меню" aria-expanded="false" aria-controls="nav">
+      <span></span><span></span>
+    </button>
+
+    <nav class="nav" id="nav" aria-label="Разделы сайта">
+      <a class="nav-link" href="#schedule">Расписание</a>
+      <a class="nav-link" href="#teachers">Преподаватели</a>
+      <a class="nav-link" href="#contacts">Телефоны</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  
+  <section class="section" id="schedule">
+    <div class="wrap">
+
+      <div class="section-head">
+        <h1 class="title">Расписание занятий</h1>
+      </div>
+
+      <div class="controls" role="group" aria-label="Фильтр расписания">
+        <div class="control">
+          <span class="control-label" id="courseLabel">Курс</span>
+          <div class="segment" id="courseSegment" role="radiogroup" aria-labelledby="courseLabel"></div>
+        </div>
+
+        <label class="control">
+          <span class="control-label">Группа</span>
+          <select class="select" id="groupSelect"></select>
+        </label>
+
+        <div class="control" id="subgroupControl" hidden>
+          <span class="control-label" id="subgroupLabel">Подгруппа</span>
+          <div class="segment segment--sm" id="subgroupSegment" role="radiogroup" aria-labelledby="subgroupLabel"></div>
+        </div>
+
+      </div>
+
+      
+      <div class="now" id="now" aria-label="Сейчас">
+        <div class="now-clock">
+          <p class="now-time" id="nowTime">--:--</p>
+          <p class="now-date" id="nowDate"></p>
+          <p class="now-group" id="nowGroup"></p>
+        </div>
+
+        <div class="now-state">
+          <p class="now-title" id="nowTitle">Загружаем расписание</p>
+          <p class="now-detail" id="nowDetail"></p>
+          <div class="now-track" id="nowTrack"><i id="nowFill"></i></div>
+        </div>
+
+        <div class="now-left">
+          <p class="now-left-num" id="nowLeftNum">—</p>
+          <p class="now-left-unit" id="nowLeftUnit"></p>
+        </div>
+      </div>
+
+      <div class="week" id="week"></div>
+
+      <p class="legend">
+        <span><b>1</b> / <b>2</b> — пара только у подгруппы</span>
+      </p>
+
+    </div>
+  </section>
+
+  
+  <section class="section section--alt" id="teachers">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="title title--sm">Преподаватели</h2>
+        <label class="teacher-search">
+          <span class="visually-hidden">Поиск преподавателя по ФИО</span>
+          <input id="teacherSearch" type="search" placeholder="Найти преподавателя" autocomplete="off">
+          <span class="search-icon" aria-hidden="true"></span>
+        </label>
+      </div>
+      <p class="teacher-search-empty" id="teacherSearchEmpty" hidden>Преподаватель не найден.</p>
+
+      <ul class="teachers" id="teachersList"></ul>
+    </div>
+  </section>
+
+  
+  <section class="section" id="contacts">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="title title--sm">Телефоны</h2>
+      </div>
+      <div class="contacts">
+
+        <div class="contact">
+          <h3 class="contact-title">Приёмная комиссия</h3>
+          <dl class="contact-list">
+            <div class="contact-row">
+              <dt>Приёмная комиссия</dt>
+              <dd><a href="tel:+74822450905">+7 (4822) 45-09-05</a><span>пн–пт 9:00–16:00</span></dd>
+            </div>
+            <div class="contact-row">
+              <dt>Мобильный телефон</dt>
+              <dd><a href="tel:+79806234860">+7 (980) 623-48-60</a></dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="contact">
+          <h3 class="contact-title">Учебная часть</h3>
+          <dl class="contact-list">
+            <div class="contact-row">
+              <dt>Учебная часть</dt>
+              <dd><a href="tel:+74822422866">+7 (4822) 42-28-66</a><span>расписание и замены</span></dd>
+            </div>
+            <div class="contact-row">
+              <dt>Заведующие дневным отделением</dt>
+              <dd><a href="tel:+74822423628">+7 (4822) 42-36-28</a></dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="contact">
+          <h3 class="contact-title">Бухгалтерия и общие вопросы</h3>
+          <dl class="contact-list">
+            <div class="contact-row">
+              <dt>Бухгалтерия</dt>
+              <dd><a href="tel:+74822422126">+7 (4822) 42-21-26</a></dd>
+            </div>
+            <div class="contact-row">
+              <dt>Приёмная директора</dt>
+              <dd><a href="tel:+74822422601">+7 (4822) 42-26-01</a><span>общие вопросы</span></dd>
+            </div>
+          </dl>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-in">
+    <span class="footer-brand">TPEK</span>
+    <span class="footer-text">Информационный сайт колледжа</span>
+    <a class="footer-up" href="#top">Наверх</a>
+  </div>
+</footer>
+
+<noscript>
+  <p class="noscript">Для расписания нужен JavaScript — включите его в браузере.</p>
+</noscript>
+
+<script src="schedule.data.js"></script>
+<script src="teachers.data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
