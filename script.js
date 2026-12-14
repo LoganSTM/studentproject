@@ -12,16 +12,27 @@
   var MONTHS = ["января", "февраля", "марта", "апреля", "мая", "июня",
                 "июля", "августа", "сентября", "октября", "ноября", "декабря"];
 
-  var BELL = [
-    [480, 570], [580, 670], [680, 770], [780, 870],
-    [880, 970], [980, 1070], [1080, 1170]
+  var BELL_WEEKDAY = [
+    [480, 575], [585, 680], [695, 790], [810, 905],
+    [915, 1005], [1015, 1105], [1110, 1200]
+  ];
+  var BELL_SATURDAY = [
+    [480, 540], [550, 610], [620, 680], [695, 755],
+    [765, 825], [835, 895], [900, 960]
   ];
 
-  function bellNo(startMin) {
-    for (var i = 0; i < BELL.length; i++) {
-      if (BELL[i][0] === startMin) return i + 1;
+  function pairNo(startMin, dayName) {
+    var table = dayName === "Суббота" ? BELL_SATURDAY : BELL_WEEKDAY;
+    for (var i = 0; i < table.length; i++) {
+      if (table[i][0] === startMin) return i + 1;
     }
-    return 0;
+    var best = 1;
+    var bestDiff = Infinity;
+    for (var j = 0; j < table.length; j++) {
+      var diff = Math.abs(table[j][0] - startMin);
+      if (diff < bestDiff) { bestDiff = diff; best = j + 1; }
+    }
+    return best;
   }
 
   var DAY_MIN = 60000;
@@ -366,17 +377,18 @@
     var byDay = week.days.map(function (day) {
       var map = {};
       filteredPairs(group, day.name, day.iso).forEach(function (pair) {
-        (map[pair._s] = map[pair._s] || []).push(pair);
+        var n = pairNo(pair._s, day.name);
+        (map[n] = map[n] || []).push(pair);
       });
       return map;
     });
 
-    var starts = {};
+    var usedSlots = {};
     byDay.forEach(function (map) {
-      Object.keys(map).forEach(function (s) { starts[s] = true; });
+      Object.keys(map).forEach(function (n) { usedSlots[n] = true; });
     });
 
-    var slots = Object.keys(starts).map(Number).sort(function (a, b) { return a - b; });
+    var slots = Object.keys(usedSlots).map(Number).sort(function (a, b) { return a - b; });
 
     if (!slots.length) {
       var empty = document.createElement("p");
@@ -385,16 +397,16 @@
       return empty;
     }
 
-    slots.forEach(function (start) {
+    slots.forEach(function (slotNum) {
       var timeCell = document.createElement("div");
       timeCell.className = "slot";
       var num = document.createElement("span");
       num.className = "slot-n";
-      var number = bellNo(start);
-      num.textContent = number ? String(number) : "·";
+      num.textContent = String(slotNum);
       var time = document.createElement("span");
       time.className = "slot-t";
-      time.textContent = labelFor(byDay, start);
+      var rowLabel = labelFor(byDay, slotNum);
+      time.textContent = rowLabel;
       timeCell.appendChild(num);
       timeCell.appendChild(time);
       grid.appendChild(timeCell);
@@ -402,9 +414,12 @@
       week.days.forEach(function (day, di) {
         var cell = document.createElement("div");
         cell.className = "cell" + (day.isToday ? " cell--today" : "");
-        var list = byDay[di][start] || [];
+        var list = byDay[di][slotNum] || [];
         if (!list.length) cell.classList.add("cell-empty");
-        list.forEach(function (pair) { cell.appendChild(buildPair(pair, day, false)); });
+        list.forEach(function (pair) {
+          var showTime = dashTime(pair.time) !== rowLabel;
+          cell.appendChild(buildPair(pair, day, showTime));
+        });
         grid.appendChild(cell);
       });
     });
@@ -412,11 +427,13 @@
     return grid;
   }
 
-  function labelFor(byDay, start) {
-    for (var i = 0; i < byDay.length; i++) {
-      var list = byDay[i][start];
+  function labelFor(byDay, slotNum) {
+    for (var i = 0; i < byDay.length - 1; i++) {
+      var list = byDay[i][slotNum];
       if (list && list.length) return dashTime(list[0].time);
     }
+    var satList = byDay[byDay.length - 1] && byDay[byDay.length - 1][slotNum];
+    if (satList && satList.length) return dashTime(satList[0].time);
     return "";
   }
 
