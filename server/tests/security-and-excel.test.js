@@ -558,10 +558,10 @@ describe("TPEK admin security & upload suite", () => {
     const g1 = applied1.courses[0].groups[0];
     assert.equal(g1.overrides["2026-12-08"].length, 2);
     assert.equal(g1.overrides["2026-12-08"][0].subject, "МДК 01.04");
-    assert.equal(g1.overrides["2026-12-08"][1].time, "11:20-12:50");
+    assert.equal(g1.overrides["2026-12-08"][1].time, "11:35-13:10");
 
     const g2 = applied1.courses[0].groups[1];
-    assert.equal(g2.overrides["2026-12-04"][0].time, "11:20-12:50");
+    assert.equal(g2.overrides["2026-12-04"][0].time, "11:35-13:10");
     assert.equal(g2.overrides["2026-12-04"][0].subject, "Экономика отрасли");
     assert.equal(g2.overrides["2026-12-04"][0].room, "1.4");
 

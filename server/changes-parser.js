@@ -2,16 +2,32 @@
 
 const { readXlsxSheets } = require("./xlsx-reader");
 
-const PAIR_TIMES = {
-  1: "8:00-9:30",
-  2: "9:40-11:10",
-  3: "11:20-12:50",
-  4: "13:00-14:30",
-  5: "14:40-16:10",
-  6: "16:20-17:50",
-  7: "18:00-19:30",
-  8: "19:40-21:10",
+const WEEKDAY_PAIR_TIMES = {
+  1: "8:00-9:35",
+  2: "9:45-11:20",
+  3: "11:35-13:10",
+  4: "13:30-15:05",
+  5: "15:15-16:45",
+  6: "16:55-18:25",
+  7: "18:30-20:00",
+  8: "20:05-21:35",
 };
+
+const SATURDAY_PAIR_TIMES = {
+  1: "8:00-9:00",
+  2: "9:10-10:10",
+  3: "10:20-11:20",
+  4: "11:35-12:35",
+  5: "12:45-13:45",
+  6: "13:55-14:55",
+  7: "15:00-16:00",
+  8: "16:05-17:05",
+};
+
+function getPairTime(pairNum, dayName) {
+  const table = dayName === "Суббота" ? SATURDAY_PAIR_TIMES : WEEKDAY_PAIR_TIMES;
+  return table[pairNum] || table[1];
+}
 
 const DAYS_BY_UTC_DOW = [
   "Воскресенье",
@@ -480,15 +496,16 @@ function toMin(t) {
   return parseInt(parts[0], 10) * 60 + parseInt(parts[1], 10);
 }
 
-function pairNumberFromTime(timeStr) {
+function pairNumberFromTime(timeStr, dayName) {
+  const table = dayName === "Суббота" ? SATURDAY_PAIR_TIMES : WEEKDAY_PAIR_TIMES;
   const start = String(timeStr || "").split("-")[0].trim();
-  for (const [num, range] of Object.entries(PAIR_TIMES)) {
+  for (const [num, range] of Object.entries(table)) {
     if (range.split("-")[0] === start) return Number(num);
   }
   const mins = toMin(start);
   let bestNum = 1;
   let bestDiff = Infinity;
-  for (const [num, range] of Object.entries(PAIR_TIMES)) {
+  for (const [num, range] of Object.entries(table)) {
     const diff = Math.abs(toMin(range.split("-")[0]) - mins);
     if (diff < bestDiff) {
       bestDiff = diff;
@@ -583,7 +600,7 @@ function applyChangesToSchedule(scheduleData, blocks) {
       const baseLessons = ((group.days && group.days[dayName]) || []).map((l) => ({ ...l }));
       const working = baseLessons.map((l, idx) => ({
         ...l,
-        _pairNum: pairNumberFromTime(l.time),
+        _pairNum: pairNumberFromTime(l.time, dayName),
         _id: idx,
       }));
       const removedIds = new Set();
@@ -620,7 +637,7 @@ function applyChangesToSchedule(scheduleData, blocks) {
         if (item.type === "add") {
           for (const pNum of item.newPairs) {
             additions.push({
-              time: PAIR_TIMES[pNum] || PAIR_TIMES[1],
+              time: getPairTime(pNum, dayName),
               room: item.newRoom,
               subject: formatSubject(item.newSubject),
               teacher: item.newTeacher,
@@ -647,7 +664,7 @@ function applyChangesToSchedule(scheduleData, blocks) {
           );
           for (const pNum of item.newPairs) {
             additions.push({
-              time: PAIR_TIMES[pNum] || PAIR_TIMES[1],
+              time: getPairTime(pNum, dayName),
               room: item.newRoom,
               subject: formatSubject(isSameAsBefore(item.newSubject) ? item.oldSubject : item.newSubject),
               teacher: isSameAsBefore(item.newTeacher) ? item.oldTeacher : item.newTeacher,
@@ -672,7 +689,7 @@ function applyChangesToSchedule(scheduleData, blocks) {
 
           for (const sg of sgs) {
             additions.push({
-              time: PAIR_TIMES[pNum] || sample.time || PAIR_TIMES[1],
+              time: getPairTime(pNum, dayName) || sample.time,
               room: item.newRoom,
               subject: formatSubject(
                 isSameAsBefore(item.newSubject) ? (sample.subject || item.oldSubject) : item.newSubject
