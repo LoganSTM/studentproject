@@ -1,11 +1,5 @@
-/* ============================================================
-   TPEK — style.css (редизайн: глубокий фиолетовый)
-   Палитра: чернильно-фиолетовый + ириска/лаванда на бумажном фоне.
-   Селекторы полностью совпадают с index.html / script.js.
-   ============================================================ */
-
 :root {
-  /* — бумага и чернила — */
+
   --paper:      #f3eff9;
   --paper-alt:  #ece6f6;
   --card:       #fbf9fd;
@@ -17,7 +11,6 @@
   --line:       rgba(36, 28, 63, .15);
   --line-soft:  rgba(36, 28, 63, .08);
 
-  /* — акценты — */
   --iris:        #6b4fd8;
   --iris-deep:   #4c2fa8;
   --iris-ink:    #372470;
@@ -62,7 +55,6 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* тонкая зона тона над шапкой, чтобы фиолетовая плашка не спорила с фоном */
 body::before {
   content: "";
   position: fixed;
@@ -109,9 +101,6 @@ button { font: inherit; color: inherit; }
 }
 .skip-link:focus { top: 12px; }
 
-/* ============================================================
-   ШАПКА — глубокая фиолетовая плашка
-   ============================================================ */
 .header {
   position: sticky;
   top: 0;
@@ -149,7 +138,6 @@ button { font: inherit; color: inherit; }
   text-shadow: 0 1px 0 rgba(0, 0, 0, .18);
 }
 
-/* вертикальная риска после лого */
 .brand::after {
   content: "";
   width: 1px;
@@ -254,9 +242,6 @@ button { font: inherit; color: inherit; }
   line-height: 1.55;
 }
 
-/* ============================================================
-   ФИЛЬТР: сегментные переключатели курса и подгруппы
-   ============================================================ */
 .controls {
   display: flex;
   align-items: flex-end;
@@ -341,9 +326,6 @@ button { font: inherit; color: inherit; }
   font-variant-numeric: tabular-nums;
 }
 
-/* ============================================================
-   БЛОК «СЕЙЧАС» — тёмный фиолетовый, тёплый изумруд на прогрессе
-   ============================================================ */
 .now {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
@@ -441,9 +423,6 @@ button { font: inherit; color: inherit; }
   color: rgba(243, 239, 249, .66);
 }
 
-/* ============================================================
-   СЕТКА НЕДЕЛИ
-   ============================================================ */
 .week-grid {
   display: grid;
   grid-template-columns: 76px repeat(6, minmax(0, 1fr));
@@ -517,9 +496,6 @@ button { font: inherit; color: inherit; }
 
 .cell--today { background: rgba(107, 79, 216, .05); }
 
-/* ============================================================
-   КАРТОЧКА ПАРЫ
-   ============================================================ */
 .pair {
   display: flex;
   flex-direction: column;
@@ -567,7 +543,6 @@ button { font: inherit; color: inherit; }
   background: rgba(36, 28, 63, .07);
 }
 
-/* подгруппы: янтарная 1-я, изумрудная 2-я — обе читаются на бумаге */
 .chip--1 { color: #8a5a10; background: var(--amber-wash); }
 .chip--2 { color: #175c4e; background: var(--teal-wash); }
 
@@ -687,9 +662,6 @@ button { font: inherit; color: inherit; }
 
 .legend-time { margin-left: auto; color: var(--ink-3); }
 
-/* ============================================================
-   ПРЕПОДАВАТЕЛИ
-   ============================================================ */
 .teacher-search {
   position: relative;
   display: block;
@@ -791,9 +763,6 @@ button { font: inherit; color: inherit; }
   overflow-wrap: anywhere;
 }
 
-/* ============================================================
-   ТЕЛЕФОНЫ
-   ============================================================ */
 .contacts {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -868,9 +837,6 @@ button { font: inherit; color: inherit; }
   color: var(--ink-2);
 }
 
-/* ============================================================
-   АДАПТИВНОСТЬ
-   ============================================================ */
 @media (max-width: 1080px) {
   .teachers { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .contacts { gap: 0 28px; }
